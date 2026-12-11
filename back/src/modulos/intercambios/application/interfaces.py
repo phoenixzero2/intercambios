@@ -1,0 +1,26 @@
+'''
+Created on Nov 24, 2026
+
+@author: lmo
+'''
+from uuid import UUID
+from typing import Protocol
+from ..application.dtos import (
+    CrearIntercambioRequest,
+    CrearIntercambioResponse,
+    ValidarIntercambioResponse
+)
+from src.shared.enums import EstatusIntercambioEnum
+
+class IIntercambioService(Protocol):
+    def crear_intercambio (self, datos:CrearIntercambioRequest) -> CrearIntercambioResponse: ...
+    def validar_intercambio(self, id_intercambio: int, creador: UUID) -> ValidarIntercambioResponse: ...
+    def cancelar_intercambio(self, id_intercambio: int, creador: str) -> bool: ...
+
+# Contrato que consumirá el Servicio para hablar con la Base de Datos
+class IIntercambioRepository(Protocol):
+    def crear_intercambio(self, nombre: str, presupuesto: float, creador: str) -> CrearIntercambioResponse: ...
+    def validar_creador_uuid(self, seedid: str) -> bool: ...
+    def validar_intercambio(self, creador: str, id_intercambio: int) -> ValidarIntercambioResponse: ...
+    def cambiar_estatus_intercambio(self, id_intercambio: int, estatus: EstatusIntercambioEnum) -> None: ...
+    def cancelar_intercambio(self, id_intercambio: int, creador: str) -> bool: ...

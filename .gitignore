@@ -1,0 +1,3 @@
+/back/db
+/back/src/__pycache__
+*.pyc
